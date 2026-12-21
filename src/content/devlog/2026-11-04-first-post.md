@@ -1,6 +1,6 @@
 ---
 title: "Pilot!"
-date: 2026-09-12
+date: 2026-11-04T12:00:00
 summary: "Kicking off this site and my public learning log."
 tags: ["meta", "astro"]
 ---

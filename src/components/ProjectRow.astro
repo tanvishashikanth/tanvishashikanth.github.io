@@ -5,6 +5,8 @@ interface Props {
   techStack?: string[];
   githubUrl?: string;
   liveUrl?: string;
+  devlogUrl?: string;
+  videoUrl?: string;
   status?: "placeholder" | "in progress" | "shipped";
   index: number;
 }
@@ -15,6 +17,8 @@ const {
   techStack = [],
   githubUrl = "",
   liveUrl = "",
+  devlogUrl = "",
+  videoUrl = "",
   status = "in progress",
   index,
 } = Astro.props;
@@ -31,7 +35,9 @@ const isRealUrl = (url: string) =>
   Boolean(url) && !/your-username|example\.com/.test(url);
 const github = isRealUrl(githubUrl) ? githubUrl : "";
 const live = isRealUrl(liveUrl) ? liveUrl : "";
+const devlog = isRealUrl(devlogUrl) ? devlogUrl : "";
 const hasLinks = Boolean(github || live);
+const video = videoUrl.trim();
 ---
 
 <article class="project-row">
@@ -42,6 +48,16 @@ const hasLinks = Boolean(github || live);
       <span class={`status ${statusInfo.className}`}>{statusInfo.label}</span>
     </div>
     <p class="project-description">{description}</p>
+    {
+      devlog && (
+        <p class="project-writeup">
+          To know more about how I built this,{" "}
+          <a class="text-link" href={devlog}>
+            read the Devlog →
+          </a>
+        </p>
+      )
+    }
     <div class="project-foot">
       {
         techStack.length > 0 && (
@@ -53,7 +69,7 @@ const hasLinks = Boolean(github || live);
         )
       }
       {
-        hasLinks ? (
+        hasLinks && (
           <div class="project-links">
             {github && (
               <a class="text-link" href={github} target="_blank" rel="noopener">
@@ -66,11 +82,19 @@ const hasLinks = Boolean(github || live);
               </a>
             )}
           </div>
-        ) : (
-          <span class="links-pending">Links coming soon</span>
         )
       }
     </div>
+    {
+      video && (
+        <div class="project-video">
+          <video controls preload="metadata" playsinline>
+            <source src={video} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      )
+    }
   </div>
 </article>
 
@@ -141,6 +165,12 @@ const hasLinks = Boolean(github || live);
     color: var(--muted);
   }
 
+  .project-writeup {
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+
   .project-foot {
     display: flex;
     align-items: center;
@@ -168,12 +198,18 @@ const hasLinks = Boolean(github || live);
     gap: 1rem;
   }
 
-  .links-pending {
-    color: var(--muted);
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+  .project-video {
+    max-width: 44rem;
+    margin-top: 1.25rem;
+  }
+
+  .project-video video {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--rule);
+    border-radius: 0.5rem;
+    background: var(--ink);
   }
 
   @media (max-width: 560px) {

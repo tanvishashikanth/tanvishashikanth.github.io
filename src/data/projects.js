@@ -2,13 +2,15 @@
 // `status` is one of: "placeholder", "in progress", "shipped".
 export const projects = [
   {
-    title: "First project",
+    title: "Waving at My Laptop",
     description:
-      "Placeholder for the first real Project. Replace this with what it does and why it exists.",
-    techStack: ["TBD"],
+      "A camera-free desk build that uses an Arduino UNO R4 Minima and an HC-SR04 ultrasonic sensor to control volume and media playback with hand gestures.",
+    techStack: ["Arduino UNO R4", "HC-SR04", "Python", "scikit-learn", "pyautogui"],
     githubUrl: "",
     liveUrl: "",
-    status: "placeholder",
+    devlogUrl: "/devlog/2026-12-21-ultrasonic-hand-gestures",
+    videoUrl: "/projects/ultrasonic-hand-gestures/working.mp4",
+    status: "shipped",
     featured: true,
   },
   {

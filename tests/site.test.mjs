@@ -10,8 +10,6 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const dist = join(root, "dist");
 const contentDir = join(root, "src", "content", "devlog");
 
-const isRealUrl = (url) =>
-  Boolean(url) && !/your-username|example\.com/.test(url);
 const statusLabels = {
   placeholder: "Placeholder",
   "in progress": "In progress",
@@ -153,10 +151,7 @@ test("projects render from the data module and hide placeholder URLs", () => {
     assert.ok(text.includes(label), `missing the ${label} status`);
   }
 
-  const linkless = projects.filter(
-    (project) => !isRealUrl(project.githubUrl) && !isRealUrl(project.liveUrl)
-  ).length;
-  assert.equal((text.match(/Links coming soon/g) ?? []).length, linkless);
+  assert.doesNotMatch(text, /Links coming soon/);
   assert.doesNotMatch(html, /your-username|example\.com/);
 });
 
